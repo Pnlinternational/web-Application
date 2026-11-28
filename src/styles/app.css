@@ -46,6 +46,19 @@
   /* Navy brand panel (auth): chip fill and sub-text on navy. */
   --color-primary-chip: #38499a;
   --color-on-primary-muted: #dde2f4;
+  /* Shop (Home design): hover fill on tint, sheet grab handle, navy footer, JP market badge ink. */
+  --color-tint-hover: light-dark(#dde3f5, #283166);
+  --color-sheet-handle: light-dark(#c9cfe0, #3a4372);
+  --color-footer: #141b3c;
+  --color-sand-ink: light-dark(#7a4b00, #f5c97a);
+  /* Product, category and banner tile tints. */
+  --color-tile-blue: light-dark(#e8ecf8, #1e2651);
+  --color-tile-rose: light-dark(#fce9ea, #3b1520);
+  --color-tile-sand: light-dark(#fbf0df, #3a2a12);
+  --color-tile-mint: light-dark(#e4f3ec, #12301f);
+
+  --shadow-card-hover: 0 8px 24px rgb(38 55 130 / 0.1);
+  --shadow-tab-bar: 0 -6px 24px rgb(38 55 130 / 0.08);
 
   /* Larger than radius.2xl, so named rather than hardcoded. */
   --radius-sheet: 28px;

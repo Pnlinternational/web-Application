@@ -7,6 +7,9 @@ import { createPersistedValue } from "@/lib/storage";
 
 export const MARKET_CURRENCY: Record<Market, string> = { NG: "NGN", GH: "GHS" };
 
+/** "You still pay in naira" (market modal copy). */
+export const CURRENCY_NOUN: Record<string, string> = { NGN: "naira", GHS: "cedis" };
+
 /** Shop amounts as the design shows them: "₦24,500", "GH₵245.50". Always from API Money. */
 export function formatPrice(money: Money) {
   return formatMoney(money, { display: "narrowSymbol", trimZeroFraction: true });

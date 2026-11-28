@@ -1,6 +1,7 @@
 import { Link, Outlet, useMatches } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ErrorFallback } from "@/components/errors/error-fallback";
+import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
 import { Icon } from "@/components/icons/icon";
 import { Avatar } from "@/components/ui/avatar";
 import { Skeleton } from "@hackert-ui/ui";
@@ -14,7 +15,7 @@ import { useProfile } from "../queries";
 import { AccountHeader } from "./account-header";
 import { Arcs } from "./arcs";
 import { AccountSidebar } from "./account-sidebar";
-import { MobileBackBar, MobileTabBar } from "./mobile-bars";
+import { MobileBackBar } from "./mobile-bars";
 
 const FALLBACK_META: AccountRouteMeta = { title: "Account", mobileBar: "back" };
 
