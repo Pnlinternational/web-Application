@@ -23,6 +23,11 @@ import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
 import { Route as shopAuthedRouteRouteImport } from './routes/(shop)/_authed/route'
 import { Route as shopCartRouteImport } from './routes/(shop)/cart'
 import { Route as shopHelpRouteImport } from './routes/(shop)/help'
+import { Route as shopHowItWorksRouteImport } from './routes/(shop)/how-it-works'
+import { Route as shopMenuRouteImport } from './routes/(shop)/menu'
+import { Route as shopPasteLinkRouteImport } from './routes/(shop)/paste-link'
+import { Route as shopPrivacyRouteImport } from './routes/(shop)/privacy'
+import { Route as shopTermsRouteImport } from './routes/(shop)/terms'
 import { Route as AdminAuthedRouteRouteImport } from './routes/admin/_authed/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as accountAccountIndexRouteImport } from './routes/(account)/account/index'
@@ -30,8 +35,13 @@ import { Route as accountAccountAuthedRouteRouteImport } from './routes/(account
 import { Route as accountAccountFavouritesRouteImport } from './routes/(account)/account/favourites'
 import { Route as shopAuthedCheckoutRouteImport } from './routes/(shop)/_authed/checkout'
 import { Route as shopAuthedVerifyIdentityRouteImport } from './routes/(shop)/_authed/verify-identity'
+import { Route as shopCategoriesIndexRouteImport } from './routes/(shop)/categories/index'
+import { Route as shopCategoriesSlugRouteImport } from './routes/(shop)/categories/$slug'
+import { Route as shopCollectionsSlugRouteImport } from './routes/(shop)/collections/$slug'
 import { Route as shopProductsIndexRouteImport } from './routes/(shop)/products/index'
 import { Route as shopProductsSlugRouteImport } from './routes/(shop)/products/$slug'
+import { Route as shopSearchIndexRouteImport } from './routes/(shop)/search/index'
+import { Route as shopSearchPhotoRouteImport } from './routes/(shop)/search/photo'
 import { Route as AdminAuthedIndexRouteImport } from './routes/admin/_authed/index'
 import { Route as accountAccountAuthedNotificationsRouteImport } from './routes/(account)/account/_authed/notifications'
 import { Route as accountAccountAuthedPhoneRouteImport } from './routes/(account)/account/_authed/phone'
@@ -115,6 +125,31 @@ const shopHelpRoute = shopHelpRouteImport.update({
   path: '/help',
   getParentRoute: () => shopRouteRoute,
 } as any)
+const shopHowItWorksRoute = shopHowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopMenuRoute = shopMenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopPasteLinkRoute = shopPasteLinkRouteImport.update({
+  id: '/paste-link',
+  path: '/paste-link',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopPrivacyRoute = shopPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopTermsRoute = shopTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => shopRouteRoute,
+} as any)
 const AdminAuthedRouteRoute = AdminAuthedRouteRouteImport.update({
   id: '/admin/_authed',
   path: '/admin',
@@ -152,6 +187,21 @@ const shopAuthedVerifyIdentityRoute =
     path: '/verify-identity',
     getParentRoute: () => shopAuthedRouteRoute,
   } as any)
+const shopCategoriesIndexRoute = shopCategoriesIndexRouteImport.update({
+  id: '/categories/',
+  path: '/categories/',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopCategoriesSlugRoute = shopCategoriesSlugRouteImport.update({
+  id: '/categories/$slug',
+  path: '/categories/$slug',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopCollectionsSlugRoute = shopCollectionsSlugRouteImport.update({
+  id: '/collections/$slug',
+  path: '/collections/$slug',
+  getParentRoute: () => shopRouteRoute,
+} as any)
 const shopProductsIndexRoute = shopProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
@@ -160,6 +210,16 @@ const shopProductsIndexRoute = shopProductsIndexRouteImport.update({
 const shopProductsSlugRoute = shopProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopSearchIndexRoute = shopSearchIndexRouteImport.update({
+  id: '/search/',
+  path: '/search/',
+  getParentRoute: () => shopRouteRoute,
+} as any)
+const shopSearchPhotoRoute = shopSearchPhotoRouteImport.update({
+  id: '/search/photo',
+  path: '/search/photo',
   getParentRoute: () => shopRouteRoute,
 } as any)
 const AdminAuthedIndexRoute = AdminAuthedIndexRouteImport.update({
@@ -268,13 +328,23 @@ export interface FileRoutesByFullPath {
   '/verify': typeof authVerifyRoute
   '/cart': typeof shopCartRoute
   '/help': typeof shopHelpRoute
+  '/how-it-works': typeof shopHowItWorksRoute
+  '/menu': typeof shopMenuRoute
+  '/paste-link': typeof shopPasteLinkRoute
+  '/privacy': typeof shopPrivacyRoute
+  '/terms': typeof shopTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/account/favourites': typeof accountAccountFavouritesRoute
   '/checkout': typeof shopAuthedCheckoutRoute
   '/verify-identity': typeof shopAuthedVerifyIdentityRoute
+  '/categories/$slug': typeof shopCategoriesSlugRoute
+  '/collections/$slug': typeof shopCollectionsSlugRoute
   '/products/$slug': typeof shopProductsSlugRoute
+  '/search/photo': typeof shopSearchPhotoRoute
   '/account/': typeof accountAccountIndexRoute
+  '/categories/': typeof shopCategoriesIndexRoute
   '/products/': typeof shopProductsIndexRoute
+  '/search/': typeof shopSearchIndexRoute
   '/admin/': typeof AdminAuthedIndexRoute
   '/account/notifications': typeof accountAccountAuthedNotificationsRoute
   '/account/phone': typeof accountAccountAuthedPhoneRoute
@@ -302,13 +372,23 @@ export interface FileRoutesByTo {
   '/verify': typeof authVerifyRoute
   '/cart': typeof shopCartRoute
   '/help': typeof shopHelpRoute
+  '/how-it-works': typeof shopHowItWorksRoute
+  '/menu': typeof shopMenuRoute
+  '/paste-link': typeof shopPasteLinkRoute
+  '/privacy': typeof shopPrivacyRoute
+  '/terms': typeof shopTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/account': typeof accountAccountIndexRoute
   '/account/favourites': typeof accountAccountFavouritesRoute
   '/checkout': typeof shopAuthedCheckoutRoute
   '/verify-identity': typeof shopAuthedVerifyIdentityRoute
+  '/categories/$slug': typeof shopCategoriesSlugRoute
+  '/collections/$slug': typeof shopCollectionsSlugRoute
   '/products/$slug': typeof shopProductsSlugRoute
+  '/search/photo': typeof shopSearchPhotoRoute
+  '/categories': typeof shopCategoriesIndexRoute
   '/products': typeof shopProductsIndexRoute
+  '/search': typeof shopSearchIndexRoute
   '/admin': typeof AdminAuthedIndexRoute
   '/account/notifications': typeof accountAccountAuthedNotificationsRoute
   '/account/phone': typeof accountAccountAuthedPhoneRoute
@@ -342,15 +422,25 @@ export interface FileRoutesById {
   '/(auth)/verify': typeof authVerifyRoute
   '/(shop)/cart': typeof shopCartRoute
   '/(shop)/help': typeof shopHelpRoute
+  '/(shop)/how-it-works': typeof shopHowItWorksRoute
+  '/(shop)/menu': typeof shopMenuRoute
+  '/(shop)/paste-link': typeof shopPasteLinkRoute
+  '/(shop)/privacy': typeof shopPrivacyRoute
+  '/(shop)/terms': typeof shopTermsRoute
   '/admin/login': typeof AdminLoginRoute
   '/(marketing)/': typeof marketingIndexRoute
   '/(account)/account/_authed': typeof accountAccountAuthedRouteRouteWithChildren
   '/(account)/account/favourites': typeof accountAccountFavouritesRoute
   '/(shop)/_authed/checkout': typeof shopAuthedCheckoutRoute
   '/(shop)/_authed/verify-identity': typeof shopAuthedVerifyIdentityRoute
+  '/(shop)/categories/$slug': typeof shopCategoriesSlugRoute
+  '/(shop)/collections/$slug': typeof shopCollectionsSlugRoute
   '/(shop)/products/$slug': typeof shopProductsSlugRoute
+  '/(shop)/search/photo': typeof shopSearchPhotoRoute
   '/(account)/account/': typeof accountAccountIndexRoute
+  '/(shop)/categories/': typeof shopCategoriesIndexRoute
   '/(shop)/products/': typeof shopProductsIndexRoute
+  '/(shop)/search/': typeof shopSearchIndexRoute
   '/admin/_authed/': typeof AdminAuthedIndexRoute
   '/(account)/account/_authed/notifications': typeof accountAccountAuthedNotificationsRoute
   '/(account)/account/_authed/phone': typeof accountAccountAuthedPhoneRoute
@@ -382,13 +472,23 @@ export interface FileRouteTypes {
     | '/verify'
     | '/cart'
     | '/help'
+    | '/how-it-works'
+    | '/menu'
+    | '/paste-link'
+    | '/privacy'
+    | '/terms'
     | '/admin/login'
     | '/account/favourites'
     | '/checkout'
     | '/verify-identity'
+    | '/categories/$slug'
+    | '/collections/$slug'
     | '/products/$slug'
+    | '/search/photo'
     | '/account/'
+    | '/categories/'
     | '/products/'
+    | '/search/'
     | '/admin/'
     | '/account/notifications'
     | '/account/phone'
@@ -416,13 +516,23 @@ export interface FileRouteTypes {
     | '/verify'
     | '/cart'
     | '/help'
+    | '/how-it-works'
+    | '/menu'
+    | '/paste-link'
+    | '/privacy'
+    | '/terms'
     | '/admin/login'
     | '/account'
     | '/account/favourites'
     | '/checkout'
     | '/verify-identity'
+    | '/categories/$slug'
+    | '/collections/$slug'
     | '/products/$slug'
+    | '/search/photo'
+    | '/categories'
     | '/products'
+    | '/search'
     | '/admin'
     | '/account/notifications'
     | '/account/phone'
@@ -455,15 +565,25 @@ export interface FileRouteTypes {
     | '/(auth)/verify'
     | '/(shop)/cart'
     | '/(shop)/help'
+    | '/(shop)/how-it-works'
+    | '/(shop)/menu'
+    | '/(shop)/paste-link'
+    | '/(shop)/privacy'
+    | '/(shop)/terms'
     | '/admin/login'
     | '/(marketing)/'
     | '/(account)/account/_authed'
     | '/(account)/account/favourites'
     | '/(shop)/_authed/checkout'
     | '/(shop)/_authed/verify-identity'
+    | '/(shop)/categories/$slug'
+    | '/(shop)/collections/$slug'
     | '/(shop)/products/$slug'
+    | '/(shop)/search/photo'
     | '/(account)/account/'
+    | '/(shop)/categories/'
     | '/(shop)/products/'
+    | '/(shop)/search/'
     | '/admin/_authed/'
     | '/(account)/account/_authed/notifications'
     | '/(account)/account/_authed/phone'
@@ -591,6 +711,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof shopHelpRouteImport
       parentRoute: typeof shopRouteRoute
     }
+    '/(shop)/how-it-works': {
+      id: '/(shop)/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof shopHowItWorksRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/menu': {
+      id: '/(shop)/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof shopMenuRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/paste-link': {
+      id: '/(shop)/paste-link'
+      path: '/paste-link'
+      fullPath: '/paste-link'
+      preLoaderRoute: typeof shopPasteLinkRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/privacy': {
+      id: '/(shop)/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof shopPrivacyRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/terms': {
+      id: '/(shop)/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof shopTermsRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
     '/admin/_authed': {
       id: '/admin/_authed'
       path: '/admin'
@@ -640,6 +795,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof shopAuthedVerifyIdentityRouteImport
       parentRoute: typeof shopAuthedRouteRoute
     }
+    '/(shop)/categories/': {
+      id: '/(shop)/categories/'
+      path: '/categories'
+      fullPath: '/categories/'
+      preLoaderRoute: typeof shopCategoriesIndexRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/categories/$slug': {
+      id: '/(shop)/categories/$slug'
+      path: '/categories/$slug'
+      fullPath: '/categories/$slug'
+      preLoaderRoute: typeof shopCategoriesSlugRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/collections/$slug': {
+      id: '/(shop)/collections/$slug'
+      path: '/collections/$slug'
+      fullPath: '/collections/$slug'
+      preLoaderRoute: typeof shopCollectionsSlugRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
     '/(shop)/products/': {
       id: '/(shop)/products/'
       path: '/products'
@@ -652,6 +828,20 @@ declare module '@tanstack/react-router' {
       path: '/products/$slug'
       fullPath: '/products/$slug'
       preLoaderRoute: typeof shopProductsSlugRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/search/': {
+      id: '/(shop)/search/'
+      path: '/search'
+      fullPath: '/search/'
+      preLoaderRoute: typeof shopSearchIndexRouteImport
+      parentRoute: typeof shopRouteRoute
+    }
+    '/(shop)/search/photo': {
+      id: '/(shop)/search/photo'
+      path: '/search/photo'
+      fullPath: '/search/photo'
+      preLoaderRoute: typeof shopSearchPhotoRouteImport
       parentRoute: typeof shopRouteRoute
     }
     '/admin/_authed/': {
@@ -823,16 +1013,36 @@ interface shopRouteRouteChildren {
   shopAuthedRouteRoute: typeof shopAuthedRouteRouteWithChildren
   shopCartRoute: typeof shopCartRoute
   shopHelpRoute: typeof shopHelpRoute
+  shopHowItWorksRoute: typeof shopHowItWorksRoute
+  shopMenuRoute: typeof shopMenuRoute
+  shopPasteLinkRoute: typeof shopPasteLinkRoute
+  shopPrivacyRoute: typeof shopPrivacyRoute
+  shopTermsRoute: typeof shopTermsRoute
+  shopCategoriesSlugRoute: typeof shopCategoriesSlugRoute
+  shopCollectionsSlugRoute: typeof shopCollectionsSlugRoute
   shopProductsSlugRoute: typeof shopProductsSlugRoute
+  shopSearchPhotoRoute: typeof shopSearchPhotoRoute
+  shopCategoriesIndexRoute: typeof shopCategoriesIndexRoute
   shopProductsIndexRoute: typeof shopProductsIndexRoute
+  shopSearchIndexRoute: typeof shopSearchIndexRoute
 }
 
 const shopRouteRouteChildren: shopRouteRouteChildren = {
   shopAuthedRouteRoute: shopAuthedRouteRouteWithChildren,
   shopCartRoute: shopCartRoute,
   shopHelpRoute: shopHelpRoute,
+  shopHowItWorksRoute: shopHowItWorksRoute,
+  shopMenuRoute: shopMenuRoute,
+  shopPasteLinkRoute: shopPasteLinkRoute,
+  shopPrivacyRoute: shopPrivacyRoute,
+  shopTermsRoute: shopTermsRoute,
+  shopCategoriesSlugRoute: shopCategoriesSlugRoute,
+  shopCollectionsSlugRoute: shopCollectionsSlugRoute,
   shopProductsSlugRoute: shopProductsSlugRoute,
+  shopSearchPhotoRoute: shopSearchPhotoRoute,
+  shopCategoriesIndexRoute: shopCategoriesIndexRoute,
   shopProductsIndexRoute: shopProductsIndexRoute,
+  shopSearchIndexRoute: shopSearchIndexRoute,
 }
 
 const shopRouteRouteWithChildren = shopRouteRoute._addFileChildren(

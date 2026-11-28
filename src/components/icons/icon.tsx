@@ -27,6 +27,11 @@ const PATHS = {
   trash:
     "M9 2a2 2 0 0 0-2 2v1H3.5a1 1 0 0 0 0 2H5l.9 13.1A2 2 0 0 0 7.9 22h8.2a2 2 0 0 0 2-1.9L19 7h1.5a1 1 0 1 0 0-2H17V4a2 2 0 0 0-2-2zm0 2h6v1H9z",
   grid: "M5.4 3h3.4a2.4 2.4 0 0 1 2.4 2.4v3.4a2.4 2.4 0 0 1-2.4 2.4H5.4A2.4 2.4 0 0 1 3 8.8V5.4A2.4 2.4 0 0 1 5.4 3zm9.8 0h3.4A2.4 2.4 0 0 1 21 5.4v3.4a2.4 2.4 0 0 1-2.4 2.4h-3.4a2.4 2.4 0 0 1-2.4-2.4V5.4A2.4 2.4 0 0 1 15.2 3zM5.4 12.8h3.4a2.4 2.4 0 0 1 2.4 2.4v3.4A2.4 2.4 0 0 1 8.8 21H5.4A2.4 2.4 0 0 1 3 18.6v-3.4a2.4 2.4 0 0 1 2.4-2.4zm9.8 0h3.4a2.4 2.4 0 0 1 2.4 2.4v3.4a2.4 2.4 0 0 1-2.4 2.4h-3.4a2.4 2.4 0 0 1-2.4-2.4v-3.4a2.4 2.4 0 0 1 2.4-2.4z",
+  camera:
+    "M9.2 3.5a2 2 0 0 0-1.7 1L6.7 6H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-1.7l-.8-1.5a2 2 0 0 0-1.7-1zM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",
+  cart: "M2 4a1 1 0 0 1 1-1h1.9a1.8 1.8 0 0 1 1.8 1.5L6.9 6h13.3a1.5 1.5 0 0 1 1.5 1.9l-1.8 7a2 2 0 0 1-1.9 1.5H8.5a2 2 0 0 1-2-1.7L4.8 5H3a1 1 0 0 1-1-1zM7.5 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0zM15 20a2 2 0 1 0 4 0 2 2 0 1 0-4 0z",
+  checkCircle:
+    "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 13.8-4.3-4.3 1.4-1.4 2.9 2.9 5.9-5.9 1.4 1.4z",
 } as const;
 
 export type IconName = keyof typeof PATHS;
@@ -88,6 +93,52 @@ export function BackArrowIcon({ size = 24, className }: Omit<IconProps, "name">)
     >
       <path d="M19 12H5" />
       <path d="m12 19-7-7 7-7" />
+    </svg>
+  );
+}
+
+// Stroked glyphs from the Home design (2–3.2px strokes on a 24 grid).
+const STROKES = {
+  menu: { width: 2, paths: ["M4 7h16", "M4 12h16", "M4 17h10"] },
+  search: {
+    width: 3.2,
+    paths: ["M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z", "m20 20-4.5-4.5"],
+  },
+  link: {
+    width: 2.6,
+    paths: [
+      "M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1 1",
+      "M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1",
+    ],
+  },
+  close: { width: 2.2, paths: ["M6 6l12 12", "M18 6 6 18"] },
+  chevronDown: { width: 2.6, paths: ["m6 9 6 6 6-6"] },
+} as const;
+
+export type StrokeIconName = keyof typeof STROKES;
+
+export function StrokeIcon({
+  name,
+  size = 24,
+  className,
+}: Omit<IconProps, "name"> & { name: StrokeIconName }) {
+  const { width, paths } = STROKES[name];
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={width}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      {paths.map((d) => (
+        <path key={d} d={d} />
+      ))}
     </svg>
   );
 }

@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { api } from "@/api/api";
 import { authKeys } from "@/features/auth/query-keys";
@@ -14,6 +14,11 @@ const customer: User = {
   created_at: "2026-01-01T00:00:00Z",
 };
 
+// The tab bar (Account) and the guest hero card (Sign in) repeat these links outside the header.
+async function header() {
+  return within(await screen.findByRole("banner"));
+}
+
 function visit(path: string, session: User | null) {
   const queryClient = createTestQueryClient();
   queryClient.setQueryData(authKeys.session(), session);
@@ -24,16 +29,18 @@ describe.each(["/", "/cart"])("header on %s", (path) => {
   it("links signed-in customers to their account instead of sign in", async () => {
     visit(path, customer);
 
-    const account = await screen.findByRole("link", { name: "Account" });
+    const bar = await header();
+    const account = await bar.findByRole("link", { name: "Account" });
     expect(account.getAttribute("href")).toBe("/account");
-    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
+    expect(bar.queryByRole("link", { name: "Sign in" })).toBeNull();
   });
 
   it("offers guests sign in", async () => {
     visit(path, null);
 
-    expect(await screen.findByRole("link", { name: "Sign in" })).toBeTruthy();
-    expect(screen.queryByRole("link", { name: "Account" })).toBeNull();
+    const bar = await header();
+    expect(await bar.findByRole("link", { name: "Sign in" })).toBeTruthy();
+    expect(bar.queryByRole("link", { name: "Account" })).toBeNull();
   });
 });
 
@@ -55,7 +62,8 @@ describe("header when the session check fails", () => {
       expect(queryClient.getQueryState(authKeys.session())?.status).toBe("error"),
     );
 
-    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Account" })).toBeNull();
+    const bar = await header();
+    expect(bar.queryByRole("link", { name: "Sign in" })).toBeNull();
+    expect(bar.queryByRole("link", { name: "Account" })).toBeNull();
   });
 });
