@@ -1,4 +1,4 @@
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@hackert-ui/ui";
 import { formatMoney } from "@/lib/currency";
 import { formatNumber } from "@/lib/format";
 import { useDashboardStats } from "../queries";
@@ -28,7 +28,7 @@ export function StatsCardsSkeleton() {
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       {["revenue", "orders", "customers"].map((key) => (
-        <Skeleton key={key} className="h-[86px]" />
+        <Skeleton key={key} radius="md" className="h-[86px]" />
       ))}
     </div>
   );

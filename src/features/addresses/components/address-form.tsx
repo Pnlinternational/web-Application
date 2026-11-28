@@ -1,4 +1,5 @@
 import { Form, FormField, useAppForm } from "@hackert-ui/form";
+import { Loader } from "@hackert-ui/ui";
 import { useSelector } from "@tanstack/react-form";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
@@ -135,10 +136,7 @@ export function AddressForm({ user, address }: { user: User; address?: Address }
             className="flex min-h-13 items-center gap-2.5 rounded-md bg-tint px-3.5 py-1.5 text-left text-body-sm font-semibold text-primary transition-[background-color,transform] duration-150 ease-out hover-pointer:bg-divider active:scale-[0.99] disabled:cursor-progress"
           >
             {locating ? (
-              <span
-                aria-hidden="true"
-                className="size-5 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent [animation-duration:600ms]"
-              />
+              <Loader size={20} aria-hidden="true" className="shrink-0" />
             ) : (
               <Icon name="locate" size={20} className="shrink-0" />
             )}

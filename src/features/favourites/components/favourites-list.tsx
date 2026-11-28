@@ -4,7 +4,7 @@ import { getErrorMessage } from "@/api/errors";
 import { ErrorFallback } from "@/components/errors/error-fallback";
 import { Icon } from "@/components/icons/icon";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@hackert-ui/ui";
 import { StaleNote } from "@/components/ui/stale-note";
 import { formatPrice } from "@/features/market/market";
 import type { Favourite } from "../schemas";
@@ -65,8 +65,8 @@ export function FavouritesList() {
   if (favourites.status === "pending") {
     return (
       <div className="grid gap-3 desktop:grid-cols-2 desktop:gap-4" aria-busy="true">
-        <Skeleton className="h-34 rounded-xl" />
-        <Skeleton className="h-34 rounded-xl" />
+        <Skeleton radius="xl" className="h-34" />
+        <Skeleton radius="xl" className="h-34" />
       </div>
     );
   }

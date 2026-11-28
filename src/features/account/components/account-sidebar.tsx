@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/icons/icon";
 import { Avatar } from "@/components/ui/avatar";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@hackert-ui/ui";
 import type { User } from "@/features/auth/schemas";
 import { cn } from "@/lib/cn";
 import { ACCOUNT_NAV } from "../constants";
@@ -20,7 +20,7 @@ export function AccountSidebar({ user, className }: { user: User; className?: st
           {profile ? (
             <p className="truncate font-semibold">{profile.name}</p>
           ) : (
-            <Skeleton className="mb-1 h-5 w-32" />
+            <Skeleton radius="md" className="mb-1 h-5 w-32" />
           )}
           <p className="text-caption text-muted">{profile?.customerId}</p>
         </div>

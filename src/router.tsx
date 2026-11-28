@@ -1,8 +1,8 @@
 import type { QueryClient } from "@tanstack/react-query";
+import { Loader } from "@hackert-ui/ui";
 import { createRouter } from "@tanstack/react-router";
 import { NotFound } from "@/components/errors/not-found";
 import { RouteErrorComponent } from "@/components/errors/route-error";
-import { Spinner } from "@/components/ui/spinner";
 import { queryClient } from "@/lib/query-client";
 import { routeTree } from "./routeTree.gen";
 
@@ -13,7 +13,7 @@ export interface RouterContext {
 function DefaultPending() {
   return (
     <div className="grid min-h-48 place-items-center text-muted">
-      <Spinner />
+      <Loader size={20} />
     </div>
   );
 }

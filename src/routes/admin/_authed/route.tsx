@@ -33,7 +33,7 @@ function AdminLayout() {
           <div className="flex flex-col gap-2 text-body-sm">
             <span className="truncate text-muted">{admin.name}</span>
             <Button
-              variant="primary"
+              color="primary"
               size="sm"
               radius="md"
               loading={logout.isPending}

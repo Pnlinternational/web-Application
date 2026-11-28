@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { getErrorMessage } from "@/api/errors";
 import { QueryBoundary } from "@/components/errors/query-boundary";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@hackert-ui/ui";
 import { OfflinePendingNote } from "@/components/ui/stale-note";
 import { cn } from "@/lib/cn";
 
@@ -23,7 +23,7 @@ export function CardBoundary({
     <QueryBoundary
       pending={
         <div className="flex flex-col gap-1.5" aria-busy="true">
-          <Skeleton className={cn("w-full rounded-xl", skeletonClassName)} />
+          <Skeleton radius="xl" className={cn("w-full", skeletonClassName)} />
           <OfflinePendingNote />
         </div>
       }

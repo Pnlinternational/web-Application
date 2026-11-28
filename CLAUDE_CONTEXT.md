@@ -16,8 +16,13 @@
   3.14 on touch press; guarded by `src/test/theme-contrast.test.tsx`). Actions use primary, red text-bearing use danger.
   Warning text fails on `tint` (4.45); `border` fails 3:1 on `surface` (inputs sit on `card`).
 - **Fonts:** Fontsource static packages. DM Sans has no ₦/₵ glyphs (falls back to `system-ui`); Bricolage has both.
-  Local Checkbox (`CheckboxInput` on hackert's `useFieldContext`), Spinner and Skeleton remain until hackert-ui
-  ships them. Dates go through dayjs (`src/lib/format.ts`).
+  Local Checkbox (`CheckboxInput` on hackert's `useFieldContext`) remains until hackert-ui ships one. Dates go
+  through dayjs (`src/lib/format.ts`).
+- **@hackert-ui 0.2.1:** `Button` takes `color` (theme key) + `variant` (`filled` default, `light`, `outline`,
+  `subtle`, `transparent`, `default`). `Skeleton` and `Loader` replaced the local ones; Skeleton sets its radius
+  inline, so pass `radius=` (not `rounded-*`). `Modal` is native `<dialog>` (`showModal`), shimmed for jsdom in
+  `src/test/setup.ts`. `hackert-overrides.css` points Skeleton/Modal fills at PNL tokens. The local `Dialog`
+  stays for the account screens. `@hackert-ui/form` now has a `PhoneInput` (not adopted; ours has the country picker).
 - **Originally hand-rolled UI** on Tailwind v4 tokens (`src/styles/app.css`), Emil-style motion (custom ease curves,
   `active:scale-[0.97]`, `hover-pointer:` variant gating hover to real pointers).
 - **API layer (axios):** `src/api/api.ts` (instances + refresh queue) → `endpoints.ts` → `features/*/services.ts`

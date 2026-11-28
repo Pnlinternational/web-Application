@@ -185,20 +185,20 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@hackert-ui/core':
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.1
+        version: 0.2.1(react@19.3.1)
       '@hackert-ui/form':
-        specifier: 0.1.0
-        version: 0.1.0(@hackert-ui/core@0.1.0(react@19.3.1))(@hackert-ui/ui@0.1.0(@hackert-ui/core@0.1.0(react@19.3.1))(@hackert-ui/utils@0.1.0)(react@19.3.1))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.2.1
+        version: 0.2.1(@hackert-ui/core@0.2.1(react@19.3.1))(@hackert-ui/ui@0.2.1(@hackert-ui/core@0.2.1(react@19.3.1))(@hackert-ui/utils@0.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hackert-ui/hooks':
-        specifier: 0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: 0.2.1
+        version: 0.2.1(react@19.3.1)
       '@hackert-ui/ui':
-        specifier: 0.1.0
-        version: 0.1.0(@hackert-ui/core@0.1.0(react@19.3.1))(@hackert-ui/utils@0.1.0)(react@19.3.1)
+        specifier: 0.2.1
+        version: 0.2.1(@hackert-ui/core@0.2.1(react@19.3.1))(@hackert-ui/utils@0.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hackert-ui/utils':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.2.1
+        version: 0.2.1
       '@tanstack/react-form':
         specifier: ^1.33.5
         version: 1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -393,13 +393,13 @@ packages:
   '@fontsource/dm-sans@5.3.0':
     resolution: {integrity: sha512-lYJtMXXO28q1z+yz+z8XKd0s4hXaa9QdkETzkyD760sidCv5heI86weYA0sx0Nc4pAMAQTUuyf4gO44cYKKS9g==}
 
-  '@hackert-ui/core@0.1.0':
-    resolution: {integrity: sha512-2OIY7Uh/p1078ME9ExEyW2d1oDWlG15SBkAqVeXnd+ablQIBrEddDZnTC1KBkr0zhsioUQeeiWzxD4DdySLXwQ==}
+  '@hackert-ui/core@0.2.1':
+    resolution: {integrity: sha512-heSA/AmkwwNs8mteaXOkWMI5wVNnXGep4g4ANcumrrORCd2vysjdMRl7uJ9n2cDZGRzMwg6JWWpwb0+ppmRp8w==}
     peerDependencies:
       react: ^19.0.0
 
-  '@hackert-ui/form@0.1.0':
-    resolution: {integrity: sha512-m8pX0ku7oGC4ky/R9C50IsmNqV2k+Fs0WHznz563QWGDlvdWfu7zClRvTTJWWzY9YGHO15cyE/heSgVowQsI+Q==}
+  '@hackert-ui/form@0.2.1':
+    resolution: {integrity: sha512-40PFlqA7G1jO1Ae3YXSWufLMp9rF4IlSwcIsx4sEr48qSD7d9orV+Uc4F14HO0W3Bj/uZoJ7h4VEDRFMn09l9A==}
     peerDependencies:
       '@hackert-ui/core': '>=0.0.0 <1.0.0'
       '@hackert-ui/ui': '>=0.0.0 <1.0.0'
@@ -407,20 +407,21 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@hackert-ui/hooks@0.1.0':
-    resolution: {integrity: sha512-MSRTMLaR0tMpSnEIauU2xJJTz1myQ7YchWnqM11aMpmzwaVy/dxuSuiz6c8MIDgLkFdoBxov7urZNzXPDbKmeQ==}
+  '@hackert-ui/hooks@0.2.1':
+    resolution: {integrity: sha512-5qHJpI3rIURugJjzf2VGhBPqvn3hkZsEZh8bp+yrnzkpX0AMjl8AH/7BPlUCxGzEWue5s90mW187aALFJ6ZMYA==}
     peerDependencies:
       react: ^19.0.0
 
-  '@hackert-ui/ui@0.1.0':
-    resolution: {integrity: sha512-LIRD6uV1WQ2ho6bp6Q3Vo9MLNNnacSEZG0e+jduYvDgMCIEIHaddCRWkMKaDohIywVsBadObJlCVNgmMfBv4Pg==}
+  '@hackert-ui/ui@0.2.1':
+    resolution: {integrity: sha512-9McOHvJ8XiQlyhM1wNwU6y3qySxwGNXtR1/9cEAEF7RDgnFokivREppDnK7T2SEB4/WJLBKVSwKgOZAYErYK8w==}
     peerDependencies:
       '@hackert-ui/core': '>=0.0.0 <1.0.0'
       '@hackert-ui/utils': '>=0.0.0 <1.0.0'
       react: ^19.0.0
+      react-dom: ^19.0.0
 
-  '@hackert-ui/utils@0.1.0':
-    resolution: {integrity: sha512-pZ8pgRq3Jl/IxeuiONk9nK6g4CbT7p0Xt9fGajPyL2ujwjgBeb8rkWs1mHQrDZFomm0H3MPCQCy//jqzF41Tjw==}
+  '@hackert-ui/utils@0.2.1':
+    resolution: {integrity: sha512-S/l1+eRt1NpA8IKpaxixQPIFlKhOSo/VTdvmNjxqhEA/prE5hmBi80PXhJJrHgNDcArpjHX/ldTveKZrmyNEmg==}
 
   '@hugeicons/core-free-icons@4.4.0':
     resolution: {integrity: sha512-7Mz8bmGoY6tZ6l3C2TXwNMLVSr0I8HPwjjFIERAuJFj3rWwLxdF2ZLkDqdrVuEE1dx5b/VXyIsP4WoSU6Q40KQ==}
@@ -1756,6 +1757,9 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
+  libphonenumber-js@1.13.17:
+    resolution: {integrity: sha512-V92dxRHhYTsHF5B6IjR8rtKW6qL7xKuERPFFqZt7XQl8A+NikbwEzjhxGpM+R6JnWjaL7/wokWSdTG/eyYAscQ==}
+
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
     engines: {node: '>= 12.0.0'}
@@ -2411,32 +2415,34 @@ snapshots:
 
   '@fontsource/dm-sans@5.3.0': {}
 
-  '@hackert-ui/core@0.1.0(react@19.3.1)':
+  '@hackert-ui/core@0.2.1(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@hackert-ui/form@0.1.0(@hackert-ui/core@0.1.0(react@19.3.1))(@hackert-ui/ui@0.1.0(@hackert-ui/core@0.1.0(react@19.3.1))(@hackert-ui/utils@0.1.0)(react@19.3.1))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@hackert-ui/form@0.2.1(@hackert-ui/core@0.2.1(react@19.3.1))(@hackert-ui/ui@0.2.1(@hackert-ui/core@0.2.1(react@19.3.1))(@hackert-ui/utils@0.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@tanstack/react-form@1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@hackert-ui/core': 0.1.0(react@19.3.1)
-      '@hackert-ui/ui': 0.1.0(@hackert-ui/core@0.1.0(react@19.3.1))(@hackert-ui/utils@0.1.0)(react@19.3.1)
+      '@hackert-ui/core': 0.2.1(react@19.3.1)
+      '@hackert-ui/ui': 0.2.1(@hackert-ui/core@0.2.1(react@19.3.1))(@hackert-ui/utils@0.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@hugeicons/core-free-icons': 4.4.0
       '@hugeicons/react': 1.1.10(react@19.3.1)
       '@tanstack/react-form': 1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      libphonenumber-js: 1.13.17
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@hackert-ui/hooks@0.1.0(react@19.3.1)':
+  '@hackert-ui/hooks@0.2.1(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@hackert-ui/ui@0.1.0(@hackert-ui/core@0.1.0(react@19.3.1))(@hackert-ui/utils@0.1.0)(react@19.3.1)':
+  '@hackert-ui/ui@0.2.1(@hackert-ui/core@0.2.1(react@19.3.1))(@hackert-ui/utils@0.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@hackert-ui/core': 0.1.0(react@19.3.1)
-      '@hackert-ui/utils': 0.1.0
+      '@hackert-ui/core': 0.2.1(react@19.3.1)
+      '@hackert-ui/utils': 0.2.1
       react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@hackert-ui/utils@0.1.0':
+  '@hackert-ui/utils@0.2.1':
     dependencies:
       clsx: 2.1.1
       tailwind-merge: 3.7.0
@@ -3474,6 +3480,8 @@ snapshots:
   jsesc@3.1.0: {}
 
   json5@2.2.3: {}
+
+  libphonenumber-js@1.13.17: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true

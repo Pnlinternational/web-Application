@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ErrorFallback } from "@/components/errors/error-fallback";
 import { Icon } from "@/components/icons/icon";
 import { Avatar } from "@/components/ui/avatar";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@hackert-ui/ui";
 import { getErrorMessage } from "@/api/errors";
 import { useSession } from "@/features/auth/queries";
 import type { User } from "@/features/auth/schemas";
@@ -50,8 +50,8 @@ function MobileProfileHeader({ user }: { user: User }) {
 function SessionPending() {
   return (
     <div className={cn(WRAP, "flex flex-col gap-4 pt-6")} aria-busy="true">
-      <Skeleton className="h-40 w-full rounded-xl" />
-      <Skeleton className="h-28 w-full rounded-xl" />
+      <Skeleton radius="xl" className="h-40 w-full" />
+      <Skeleton radius="xl" className="h-28 w-full" />
     </div>
   );
 }
