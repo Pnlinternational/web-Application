@@ -96,6 +96,28 @@
 - **Geocoding:** stub (`features/geocoding/services.ts`, bounding boxes, nothing leaves the browser); a real provider
   needs sign-off (paid/key). Regions are config (`features/addresses/regions.ts`), not delivery zones.
 
+- **Home (web):** `/` is the shop Home from the canvas `project/web/WebHome.dc.html` (snapshot in `design/`); the old
+  (marketing) landing is gone. The (shop) layout carries the design chrome on every shop page: `ShopHeader` (mobile
+  and desktop rows, `MarketPill`, `SearchBar` with a sibling camera button, Paste a link, bell, `CartLink`, avatar or
+  Sign in), desktop `CategoryBar`, desktop `SiteFooter`, mobile `MobileTabBar` (`components/layout/`, shared with
+  Account). Sections render from data through `SECTION_RENDERERS` (`features/home/components/section-renderers.tsx`,
+  one renderer per `type`). `useHomeView` turns the query, `useOnline` and the dev override into
+  loading/content/empty/error/offline. Modals use `ResponsiveModal` (hackert Modal: bottom sheet under 900px, dialog
+  110px down above). Placeholder pages use `PlaceholderPage` (search, search/photo, paste-link, menu, categories,
+  collections, how-it-works, terms, privacy).
+- **Source market vs country:** `SourceMarket` (CN/US/GB/EU/TR/JP, where products are bought;
+  `features/market/source-market.ts`, `pnl.sourceMarket`) is not `Market` (NG/GH, the shopper's country and currency).
+  Prices format with `formatPrice` in the shopper's currency; the modal says "You still pay in {CURRENCY_NOUN}".
+- **Cart:** one browser store (`features/cart/cart-store.ts`, `pnl.cart`, guests too); `mergeCartItem` merges the same
+  product + options. `useAddToCart` adds optimistically, confirms through `mockAddToCart`, and on failure undoes only
+  that add (`undoAdd`, so concurrent adds survive) with an error toast + Retry. Each item stores its source market;
+  mixing markets in one cart is an open question and not blocked.
+- **Home mocks (no API yet):** all data in `src/mocks/home.ts` and `src/mocks/markets.ts`; only the hooks import them.
+  Swap points are marked `// TODO(api):` (home sections, categories, active order, markets, add to cart). Non-CN
+  markets reuse the same products under "<Market> store"; GHS prices use a mock rate (NGN / 100).
+- **Dev switches (DEV builds only):** `?homeState=loading|empty|error|offline` and `?cartFail=1`
+  (`features/home/dev-flags.ts`).
+
 ## API contract
 
 - Source of truth: staging OpenAPI at `https://api-staging.pnlinternationalltd.com/docs/openapi.json` (outside `/v1`,
@@ -118,6 +140,16 @@
   staff auth.
 
 ## Lessons learned
+
+- **Redirected (home):** you chose Home at `/` (landing deleted), the design chrome on every (shop) page, the existing
+  favourites store for card hearts (not local state), and swapping Skeleton/Spinner app-wide for hackert's while
+  keeping the local Dialog.
+- Home route tests: the mobile and desktop headers both render in jsdom, so queries use `getAll*` or
+  `within(banner)`; the tab bar and the guest hero repeat Account / Sign in outside the header. Hold the mocked loader
+  on a promise to assert the skeleton deterministically (`src/test/home-route.test.tsx`).
+- CDP signed-in check: the faked `auth/refresh` body must match `tokensSchema` (`access_token`,
+  `access_expires_in`, `access_expires_at`, `session_expires_at`) or the session errors and the header shows neither
+  state.
 
 - **Rejected/redirected:** I recommended TanStack Start as a BFF (SSR + httpOnly cookies); you chose SPA only.
   I recommended shadcn on Base UI; you chose hand-rolled components.

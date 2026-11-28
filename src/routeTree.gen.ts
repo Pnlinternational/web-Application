@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
-import { Route as marketingRouteRouteImport } from './routes/(marketing)/route'
 import { Route as shopRouteRouteImport } from './routes/(shop)/route'
 import { Route as accountAccountRouteRouteImport } from './routes/(account)/account/route'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
@@ -19,7 +18,7 @@ import { Route as authNewPasswordRouteImport } from './routes/(auth)/new-passwor
 import { Route as authResetCodeRouteImport } from './routes/(auth)/reset-code'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
 import { Route as authVerifyRouteImport } from './routes/(auth)/verify'
-import { Route as marketingIndexRouteImport } from './routes/(marketing)/index'
+import { Route as shopIndexRouteImport } from './routes/(shop)/index'
 import { Route as shopAuthedRouteRouteImport } from './routes/(shop)/_authed/route'
 import { Route as shopCartRouteImport } from './routes/(shop)/cart'
 import { Route as shopHelpRouteImport } from './routes/(shop)/help'
@@ -63,10 +62,6 @@ const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const marketingRouteRoute = marketingRouteRouteImport.update({
-  id: '/(marketing)',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const shopRouteRoute = shopRouteRouteImport.update({
   id: '/(shop)',
   getParentRoute: () => rootRouteImport,
@@ -106,10 +101,10 @@ const authVerifyRoute = authVerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => authRouteRoute,
 } as any)
-const marketingIndexRoute = marketingIndexRouteImport.update({
+const shopIndexRoute = shopIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => marketingRouteRoute,
+  getParentRoute: () => shopRouteRoute,
 } as any)
 const shopAuthedRouteRoute = shopAuthedRouteRouteImport.update({
   id: '/_authed',
@@ -317,7 +312,7 @@ const accountAccountAuthedAddressesAddressIdEditRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof marketingIndexRoute
+  '/': typeof shopIndexRoute
   '/account': typeof accountAccountRouteRouteWithChildren
   '/admin': typeof AdminAuthedRouteRouteWithChildren
   '/forgot-password': typeof authForgotPasswordRoute
@@ -363,7 +358,7 @@ export interface FileRoutesByFullPath {
   '/account/addresses/$addressId/edit': typeof accountAccountAuthedAddressesAddressIdEditRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof marketingIndexRoute
+  '/': typeof shopIndexRoute
   '/forgot-password': typeof authForgotPasswordRoute
   '/login': typeof authLoginRoute
   '/new-password': typeof authNewPasswordRoute
@@ -409,7 +404,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(auth)': typeof authRouteRouteWithChildren
-  '/(marketing)': typeof marketingRouteRouteWithChildren
   '/(shop)': typeof shopRouteRouteWithChildren
   '/(account)/account': typeof accountAccountRouteRouteWithChildren
   '/(shop)/_authed': typeof shopAuthedRouteRouteWithChildren
@@ -428,7 +422,7 @@ export interface FileRoutesById {
   '/(shop)/privacy': typeof shopPrivacyRoute
   '/(shop)/terms': typeof shopTermsRoute
   '/admin/login': typeof AdminLoginRoute
-  '/(marketing)/': typeof marketingIndexRoute
+  '/(shop)/': typeof shopIndexRoute
   '/(account)/account/_authed': typeof accountAccountAuthedRouteRouteWithChildren
   '/(account)/account/favourites': typeof accountAccountFavouritesRoute
   '/(shop)/_authed/checkout': typeof shopAuthedCheckoutRoute
@@ -552,7 +546,6 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/(auth)'
-    | '/(marketing)'
     | '/(shop)'
     | '/(account)/account'
     | '/(shop)/_authed'
@@ -571,7 +564,7 @@ export interface FileRouteTypes {
     | '/(shop)/privacy'
     | '/(shop)/terms'
     | '/admin/login'
-    | '/(marketing)/'
+    | '/(shop)/'
     | '/(account)/account/_authed'
     | '/(account)/account/favourites'
     | '/(shop)/_authed/checkout'
@@ -604,7 +597,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   authRouteRoute: typeof authRouteRouteWithChildren
-  marketingRouteRoute: typeof marketingRouteRouteWithChildren
   shopRouteRoute: typeof shopRouteRouteWithChildren
   accountAccountRouteRoute: typeof accountAccountRouteRouteWithChildren
   AdminAuthedRouteRoute: typeof AdminAuthedRouteRouteWithChildren
@@ -618,13 +610,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof authRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(marketing)': {
-      id: '/(marketing)'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof marketingRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(shop)': {
@@ -683,12 +668,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authVerifyRouteImport
       parentRoute: typeof authRouteRoute
     }
-    '/(marketing)/': {
-      id: '/(marketing)/'
+    '/(shop)/': {
+      id: '/(shop)/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof marketingIndexRouteImport
-      parentRoute: typeof marketingRouteRoute
+      preLoaderRoute: typeof shopIndexRouteImport
+      parentRoute: typeof shopRouteRoute
     }
     '/(shop)/_authed': {
       id: '/(shop)/_authed'
@@ -981,18 +966,6 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
 )
 
-interface marketingRouteRouteChildren {
-  marketingIndexRoute: typeof marketingIndexRoute
-}
-
-const marketingRouteRouteChildren: marketingRouteRouteChildren = {
-  marketingIndexRoute: marketingIndexRoute,
-}
-
-const marketingRouteRouteWithChildren = marketingRouteRoute._addFileChildren(
-  marketingRouteRouteChildren,
-)
-
 interface shopAuthedRouteRouteChildren {
   shopAuthedCheckoutRoute: typeof shopAuthedCheckoutRoute
   shopAuthedVerifyIdentityRoute: typeof shopAuthedVerifyIdentityRoute
@@ -1018,6 +991,7 @@ interface shopRouteRouteChildren {
   shopPasteLinkRoute: typeof shopPasteLinkRoute
   shopPrivacyRoute: typeof shopPrivacyRoute
   shopTermsRoute: typeof shopTermsRoute
+  shopIndexRoute: typeof shopIndexRoute
   shopCategoriesSlugRoute: typeof shopCategoriesSlugRoute
   shopCollectionsSlugRoute: typeof shopCollectionsSlugRoute
   shopProductsSlugRoute: typeof shopProductsSlugRoute
@@ -1036,6 +1010,7 @@ const shopRouteRouteChildren: shopRouteRouteChildren = {
   shopPasteLinkRoute: shopPasteLinkRoute,
   shopPrivacyRoute: shopPrivacyRoute,
   shopTermsRoute: shopTermsRoute,
+  shopIndexRoute: shopIndexRoute,
   shopCategoriesSlugRoute: shopCategoriesSlugRoute,
   shopCollectionsSlugRoute: shopCollectionsSlugRoute,
   shopProductsSlugRoute: shopProductsSlugRoute,
@@ -1121,7 +1096,6 @@ const AdminAuthedRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   authRouteRoute: authRouteRouteWithChildren,
-  marketingRouteRoute: marketingRouteRouteWithChildren,
   shopRouteRoute: shopRouteRouteWithChildren,
   accountAccountRouteRoute: accountAccountRouteRouteWithChildren,
   AdminAuthedRouteRoute: AdminAuthedRouteRouteWithChildren,
