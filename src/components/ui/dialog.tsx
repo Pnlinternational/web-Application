@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useId, useRef } from "react";
+import { Loader } from "@hackert-ui/ui";
 import { cn } from "@/lib/cn";
 
 interface DialogProps {
@@ -162,12 +163,7 @@ export function ConfirmDialog({
               : "bg-primary text-primary-foreground hover-pointer:bg-primary-hover",
           )}
         >
-          {pending ? (
-            <span
-              aria-hidden="true"
-              className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent [animation-duration:600ms]"
-            />
-          ) : null}
+          {pending ? <Loader size={16} aria-hidden="true" /> : null}
           {confirmLabel}
         </button>
       </div>

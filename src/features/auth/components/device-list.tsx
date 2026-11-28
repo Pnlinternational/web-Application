@@ -43,7 +43,7 @@ export function DeviceList({
             </div>
             {device.current ? null : (
               <Button
-                variant="danger"
+                color="danger"
                 size="sm"
                 radius="md"
                 loading={pendingId === device.id}
@@ -57,7 +57,7 @@ export function DeviceList({
       </ul>
       {hasOthers ? (
         <Button
-          variant="danger"
+          color="danger"
           size="sm"
           radius="md"
           className="self-start"

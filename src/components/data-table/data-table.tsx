@@ -131,7 +131,7 @@ export function DataTable<TData extends RowData>({
         </span>
         <div className={cn("flex gap-2")}>
           <Button
-            variant="primary"
+            color="primary"
             size="sm"
             radius="md"
             onClick={() => table.previousPage()}
@@ -140,7 +140,7 @@ export function DataTable<TData extends RowData>({
             Previous
           </Button>
           <Button
-            variant="primary"
+            color="primary"
             size="sm"
             radius="md"
             onClick={() => table.nextPage()}

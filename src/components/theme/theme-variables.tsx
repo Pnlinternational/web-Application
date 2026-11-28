@@ -1,12 +1,14 @@
-import { type AppTheme, useAppTheme, useVariantColors, type VariantColors } from "@hackert-ui/core";
+import {
+  type AppTheme,
+  byScheme,
+  useAppTheme,
+  useVariantColors,
+  type VariantColors,
+} from "@hackert-ui/core";
 
 interface SchemePair {
   readonly light: VariantColors;
   readonly dark: VariantColors;
-}
-
-function byScheme(light: string, dark: string) {
-  return light === dark ? light : `light-dark(${light}, ${dark})`;
 }
 
 function variantDeclarations(name: string, { light, dark }: SchemePair) {

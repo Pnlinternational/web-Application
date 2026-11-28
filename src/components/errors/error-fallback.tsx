@@ -31,7 +31,7 @@ export function ErrorFallback({
       <p className="max-w-prose text-body-sm text-muted">{message}</p>
       <div className="flex gap-2">
         {onRetry ? (
-          <Button variant="primary" size="sm" radius="md" onClick={onRetry}>
+          <Button color="primary" size="sm" radius="md" onClick={onRetry}>
             {retryLabel}
           </Button>
         ) : null}

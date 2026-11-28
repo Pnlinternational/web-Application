@@ -3,7 +3,7 @@ import { getErrorMessage, isNotFoundError } from "@/api/errors";
 import { QueryBoundary } from "@/components/errors/query-boundary";
 import { ErrorFallback } from "@/components/errors/error-fallback";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@hackert-ui/ui";
 import type { User } from "@/features/auth/schemas";
 import { AddressForm } from "@/features/addresses/components/address-form";
 import { PRIMARY_LINK } from "@/features/addresses/components/address-list";
@@ -29,7 +29,7 @@ function EditAddressPage() {
   return (
     <QueryBoundary
       resetKeys={[addressId]}
-      pending={<Skeleton className="h-150 w-full max-w-180 rounded-xl" />}
+      pending={<Skeleton radius="xl" className="h-150 w-full max-w-180" />}
       renderError={({ error, resetErrorBoundary }) =>
         isNotFoundError(error) ? (
           <EmptyState

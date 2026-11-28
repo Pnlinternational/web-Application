@@ -74,3 +74,20 @@
     opacity: 1;
   }
 }
+
+/* @hackert-ui/ui Skeleton and Modal hardcode zinc fills; use the PNL neutrals and navy scrim. */
+@layer components {
+  :root .hui-skeleton[data-visible]::after {
+    background: var(--color-disabled);
+  }
+
+  :root .hui-modal {
+    --hui-surface: var(--color-card);
+    --hui-text: var(--color-ink);
+    --hui-muted: var(--color-muted);
+  }
+
+  :root .hui-modal[open]::backdrop {
+    background-color: rgb(20 27 60 / 0.55);
+  }
+}
