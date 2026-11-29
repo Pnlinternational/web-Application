@@ -1,12 +1,18 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vite-plus/test";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import { api } from "@/api/api";
 import { authKeys } from "@/features/auth/query-keys";
 import type { OtpChallenge } from "@/features/auth/schemas";
 import { routeTree } from "@/routeTree.gen";
 import { bodyOf, errorBody, installFakeAdapter, type Reply, requestsTo } from "./fake-api";
+import { PRELOAD_TIMEOUT, preloadRouteChunks, ROUTE_TEST_TIMEOUT } from "./account";
 import { createTestQueryClient, renderRouter } from "./render";
+
+// Each step is its own code-split route; under a busy parallel run the first transform of a
+// chunk can outlast findBy's 1s, so load them all up front (as the account route tests do).
+beforeAll(preloadRouteChunks, PRELOAD_TIMEOUT);
+vi.setConfig({ testTimeout: ROUTE_TEST_TIMEOUT });
 
 const challenge: OtpChallenge = {
   challenge_id: "ch-1",
